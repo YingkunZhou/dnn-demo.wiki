@@ -31,7 +31,7 @@ Predicted Label: daisy
 Uncalibrated Confidence: 0.870228
 min =    8.45  max =   12.12  avg =    8.74
 
-./onnx-test ~/efficientformerv2_s1-1000.onnx ~/work/transfer-learning/daisy.jpg ~/work/transfer-learning/labels/imagenet-labels.txt 4 400
+$ ./onnx-test ~/efficientformerv2_s1-1000.onnx ~/work/transfer-learning/daisy.jpg ~/work/transfer-learning/labels/imagenet-labels.txt 4 400
 Inference Execution Provider: CPU
 Number of Input Nodes: 1
 Number of Output Nodes: 1
@@ -46,7 +46,7 @@ Predicted Label: daisy
 Uncalibrated Confidence: 0.871408
 min =   40.60  max =   43.80  avg =   42.66
 
-taskset -c 4,5,6,7 ./onnx-test ~/efficientformerv2_s1-1000.onnx ~/work/transfer-learning/daisy.jpg ~/work/transfer-learning/labels/imagenet-labels.txt 4 400
+$ taskset -c 4,5,6,7 ./onnx-test ~/efficientformerv2_s1-1000.onnx ~/work/transfer-learning/daisy.jpg ~/work/transfer-learning/labels/imagenet-labels.txt 4 400
 Inference Execution Provider: CPU
 Number of Input Nodes: 1
 Number of Output Nodes: 1
@@ -61,7 +61,7 @@ Predicted Label: daisy
 Uncalibrated Confidence: 0.871408
 min =   39.60  max =   48.67  avg =   40.60
 
-./onnx-test ~/efficientformerv2_s1-1000.onnx ~/work/transfer-learning/daisy.jpg ~/work/transfer-learning/labels/imagenet-labels.txt 1 100
+$ ./onnx-test ~/efficientformerv2_s1-1000.onnx ~/work/transfer-learning/daisy.jpg ~/work/transfer-learning/labels/imagenet-labels.txt 1 100
 Inference Execution Provider: CPU
 Number of Input Nodes: 1
 Number of Output Nodes: 1
