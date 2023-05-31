@@ -14,6 +14,7 @@ Output Dimensions: [1, 1000]
 Predicted Label ID: 985
 Predicted Label: daisy
 Uncalibrated Confidence: 0.870306
+min =    8.46  max =   11.41  avg =    8.73
 
 
 $ ./onnx-test ~/efficientformerv2_s1-1000.onnx ~/work/transfer-learning/daisy.jpg ~/work/transfer-learning/labels/imagenet-labels.txt -1 2000
