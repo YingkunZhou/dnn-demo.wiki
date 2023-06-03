@@ -1,5 +1,7 @@
 # use to build & use test
 
+TODO: single batch size? the input size? check the official tensorrt batch size==1 inference demo
+
 ```bash
 conda activate py3.8 # or conda deactivate
 nvcc -O3 main.cpp -lnvinfer -o test
