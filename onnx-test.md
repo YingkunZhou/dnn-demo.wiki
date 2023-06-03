@@ -21,6 +21,7 @@ conda activate py3.8 # libc version?
 g++ -O3 onnx-test.cpp -o onnx-test \
     -I${ONNX_INCLUDE} -I${OPENCV_INCLUDE} -L${ONNX_LIB} -L${OPENCV_LIB} \
     -lonnxruntime -lopencv_imgproc -lopencv_imgcodecs -lopencv_core -lopencv_dnn
+export LD_LIBRARY_PATH=$ONNX_LIB:$OPENCV_LIB
 ```
 
 # jetson orin
