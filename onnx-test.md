@@ -177,3 +177,8 @@ export ORT_TENSORRT_INT8_ENABLE=1
 export ORT_TENSORRT_INT8_USE_NATIVE_CALIBRATION_TABLE=1
 
 ```
+
+TODO:
+> ORT_TENSORRT_EXTRA_PLUGIN_LIB_PATHS: Specify extra TensorRT plugin library paths. ORT TRT by default supports any TRT plugins registered in TRT registry in TRT plugin library (i.e., libnvinfer_plugin.so). Moreover, if users want to use other TRT plugins that are not in TRT plugin library, for example, FasterTransformer has many TRT plugin implementations for different models, user can specify like this ORT_TENSORRT_EXTRA_PLUGIN_LIB_PATHS=libvit_plugin.so;libvit_int8_plugin.so.
+
+sounds interesting!
