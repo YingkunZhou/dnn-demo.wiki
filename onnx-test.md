@@ -149,6 +149,7 @@ Predicted Label: daisy
 Uncalibrated Confidence: 0.87123
 min =    2.42  max =    7.04  avg =    2.64
 
+export ORT_TENSORRT_FP16_ENABLE=1
 $ ./onnx-test ~/work/orin-demo/efficientformerv2_s1-1000.onnx ~/work/transfer-learning/daisy.jpg ~/work/transfer-learning/labels/imagenet-labels.txt 0 4000
 Inference Execution Provider: TRT
 2023-06-03 22:19:44.567797177 [W:onnxruntime:image-classification-inference, tensorrt_execution_provider.h:75 log] [2023-06-03 14:19:44 WARNING] onnx2trt_utils.cpp:375: Your ONNX model has been generated with INT64 weights, while TensorRT does not natively support INT64. Attempting to cast down to INT32.
