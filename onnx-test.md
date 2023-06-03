@@ -1,3 +1,15 @@
+# how to build onnxruntime which supports cuda and tensorrt
+
+```bash
+conda install cudnn
+# gcc versions later than 11 are not supported!
+conda activate py3.8
+pip install flatbuffers
+git clone --recursive --depth=1 https://github.com/Microsoft/onnxruntime.git
+cd onnxruntime
+./build.sh --config Release --build_shared_lib --parallel --skip_tests --use_cuda --cuda_home /usr/local/cuda --cudnn_home $HOME/miniforge3/lib --use_tensorrt --tensorrt_home /usr/lib/aarch64-linux-gnu
+```
+
 # hwo to build onnx test
 
 ```bash
