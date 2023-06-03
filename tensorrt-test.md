@@ -1,6 +1,7 @@
 # use to build & use test
 
 ```bash
+conda activate py3.8 # or conda deactivate
 nvcc -O3 main.cpp -lnvinfer -o test
 
 /usr/src/tensorrt/bin/trtexec --onnx=$HOME/work/orin-demo/efficientformerv2_s1-1000_sim.onnx --saveEngine=gpu.engine
