@@ -1,3 +1,15 @@
+# hwo to build
+
+```bash
+export OPENCV_LIB=$HOME/miniforge3/envs/py3.8/lib
+export OPENCV_INCLUDE=$HOME/miniforge3/envs/py3.8/include/opencv4
+export ONNX_LIB=$HOME/work/onnxruntime/build/Linux/Release
+export ONNX_INCLUDE=$HOME/work/onnxruntime/include/onnxruntime/core/session
+g++ -O3 onnx-test.cpp -o onnx-test \
+    -I${ONNX_INCLUDE} -I${OPENCV_INCLUDE} -L${ONNX_LIB} -L${OPENCV_LIB} \
+    -lonnxruntime -lopencv_imgproc -lopencv_imgcodecs -lopencv_core -lopencv_dnn
+```
+
 # jetson orin
 
 ## CPU
