@@ -109,3 +109,5 @@ class: 985          prob: 9.3671875
 class: 723          prob: 1.0029296875
 class: 872          prob: 2.349609375
 ```
+
+huge gap between GPU and DLA, wonder why when using DLA, GPU load is pretty low, under 10% (the freq is also very low). BTW, CPU load is also very low (<20% a single core)
