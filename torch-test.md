@@ -1,6 +1,34 @@
-
-
 # jetson orin
+
+## pytorch
+
+```bash
+# fp32
+$ python predict.py --benchmark --weights weights/eformer_s1_450.pth --factor s1 --num_classes 1000 --device cuda --mode raw --test_iter 1000
+warmup...
+benchmarking...
+min =   27.41  max =   29.80  avg =   27.71
+class: 985          prob: 9.0827360153
+class: 723          prob: 1.0000529289
+class: 872          prob: 2.389300108
+```
+
+```python
+trt_dla_fp16_model = torch_tensorrt.compile(module=script_model, ir="default",
+                                            inputs=[torch_tensorrt.Input(img.shape)],
+                                            enabled_precisions=set([torch.half]),
+                                            device=torch_tensorrt.Device("dla:1", allow_gpu_fallback=True))
+```
+
+```bash
+$ python predict.py --benchmark --weights weights/eformer_s1_450.pth --factor s1 --num_classes 1000 --device cuda --mode trt --test_iter 1000
+warmup...
+benchmarking...
+min =   25.07  max =   37.97  avg =   26.22
+class: 985          prob: 9.3671875
+class: 723          prob: 1.00390625
+class: 872          prob: 2.35546875
+```
 
 ## [torch tensorrt](https://pytorch.org/TensorRT/getting_started/installation.html)
 
