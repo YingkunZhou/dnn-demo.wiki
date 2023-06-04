@@ -32,6 +32,200 @@ class: 872          prob: 2.35546875
 
 ## [torch tensorrt](https://pytorch.org/TensorRT/getting_started/installation.html)
 
+### how to build
+
+```bash
+conda activate py3.8
+git clone https://github.com/pytorch/TensorRT.git
+git checkout v1.4.0
+patch -p1 < ../TensorRT.patch
+bazel build //:libtorchtrt --compilation_mode opt --platforms //toolchains:jetpack_5.0
+cd py
+python setup.py bdist_wheel --release 
+```
+
+```diff
+diff --git a/WORKSPACE b/WORKSPACE
+index 2ceb3bd0..a8bd7508 100644
+--- a/WORKSPACE
++++ b/WORKSPACE
+@@ -31,61 +31,11 @@ git_repository(
+     shallow_since = "1570114335 -0400",
+ )
+ 
+-# External dependency for torch_tensorrt if you already have precompiled binaries.
+-local_repository(
+-    name = "torch_tensorrt",
+-    path = "/opt/conda/lib/python3.8/site-packages/torch_tensorrt",
+-)
+-
+ # CUDA should be installed on the system locally
+ new_local_repository(
+     name = "cuda",
+     build_file = "@//third_party/cuda:BUILD",
+-    path = "/usr/local/cuda-11.8/",
+-)
+-
+-#############################################################################################################
+-# Tarballs and fetched dependencies (default - use in cases when building from precompiled bin and tarballs)
+-#############################################################################################################
+-
+-http_archive(
+-    name = "libtorch",
+-    build_file = "@//third_party/libtorch:BUILD",
+-    sha256 = "843ad19e769a189758fd6a21bfced9024494b52344f4bc4fb75f75d36e6ea0c7",
+-    strip_prefix = "libtorch",
+-    urls = ["https://download.pytorch.org/libtorch/cu118/libtorch-cxx11-abi-shared-with-deps-2.0.1%2Bcu118.zip"],
+-)
+-
+-http_archive(
+-    name = "libtorch_pre_cxx11_abi",
+-    build_file = "@//third_party/libtorch:BUILD",
+-    sha256 = "668a5816ee588e5d96be4803cbbd34263314197cbbb320f43ad25a8c626c02e1",
+-    strip_prefix = "libtorch",
+-    urls = ["https://download.pytorch.org/libtorch/cu118/libtorch-shared-with-deps-2.0.1%2Bcu118.zip"],
+-)
+-
+-# Download these tarballs manually from the NVIDIA website
+-# Either place them in the distdir directory in third_party and use the --distdir flag
+-# or modify the urls to "file:///<PATH TO TARBALL>/<TARBALL NAME>.tar.gz
+-
+-http_archive(
+-    name = "cudnn",
+-    build_file = "@//third_party/cudnn/archive:BUILD",
+-    sha256 = "36fff137153ef73e6ee10bfb07f4381240a86fb9fb78ce372414b528cbab2293",
+-    strip_prefix = "cudnn-linux-x86_64-8.8.0.121_cuda11-archive",
+-    urls = [
+-        "https://developer.download.nvidia.com/compute/cudnn/secure/8.8.0/local_installers/11.8/cudnn-linux-x86_64-8.8.0.121_cuda11-archive.tar.xz",
+-    ],
+-)
+-
+-http_archive(
+-    name = "tensorrt",
+-    build_file = "@//third_party/tensorrt/archive:BUILD",
+-    sha256 = "15bfe6053d45feec45ecc7123a9106076b0b43fa0435f242d89dca0778337759",
+-    strip_prefix = "TensorRT-8.6.1.6",
+-    urls = [
+-        "https://developer.nvidia.com/downloads/compute/machine-learning/tensorrt/secure/8.6.1/tars/TensorRT-8.6.1.6.Linux.x86_64-gnu.cuda-11.8.tar.gz",
+-    ],
++    path = "/usr/local/cuda-11.4/",
+ )
+ 
+ ####################################################################################
+@@ -99,29 +49,29 @@ http_archive(
+ # x86_64 python distribution. If using NVIDIA's version just point to the root of the package
+ # for both versions here and do not use --config=pre-cxx11-abi
+ 
+-#new_local_repository(
+-#    name = "libtorch",
+-#    path = "/usr/local/lib/python3.6/dist-packages/torch",
+-#    build_file = "third_party/libtorch/BUILD"
+-#)
+-
+-#new_local_repository(
+-#    name = "libtorch_pre_cxx11_abi",
+-#    path = "/usr/local/lib/python3.6/dist-packages/torch",
+-#    build_file = "third_party/libtorch/BUILD"
+-#)
+-
+-#new_local_repository(
+-#    name = "cudnn",
+-#    path = "/usr/",
+-#    build_file = "@//third_party/cudnn/local:BUILD"
+-#)
+-
+-#new_local_repository(
+-#   name = "tensorrt",
+-#   path = "/usr/",
+-#   build_file = "@//third_party/tensorrt/local:BUILD"
+-#)
++new_local_repository(
++    name = "libtorch",
++    path = "/home/loongson/miniforge3/envs/py3.8/lib/python3.8/site-packages/torch",
++    build_file = "third_party/libtorch/BUILD"
++)
++
++new_local_repository(
++    name = "libtorch_pre_cxx11_abi",
++    path = "/home/loongson/miniforge3/envs/py3.8/lib/python3.8/site-packages/torch",
++    build_file = "third_party/libtorch/BUILD"
++)
++
++new_local_repository(
++    name = "cudnn",
++    path = "/usr/",
++    build_file = "@//third_party/cudnn/local:BUILD"
++)
++
++new_local_repository(
++   name = "tensorrt",
++   path = "/usr/",
++   build_file = "@//third_party/tensorrt/local:BUILD"
++)
+ 
+ #########################################################################
+ # Development Dependencies (optional - comment out on aarch64)
+diff --git a/py/setup.py b/py/setup.py
+index 7e44695c..0cc46972 100644
+--- a/py/setup.py
++++ b/py/setup.py
+@@ -25,9 +25,9 @@ from versions import (
+ 
+ dir_path = os.path.dirname(os.path.realpath(__file__))
+ 
+-CXX11_ABI = False
++CXX11_ABI = True
+ 
+-JETPACK_VERSION = None
++JETPACK_VERSION = "5.0"
+ 
+ FX_ONLY = False
+ 
+@@ -123,7 +123,7 @@ if not FX_ONLY:
+             sys.exit("Could not find bazel in PATH")
+ 
+ 
+-def build_libtorchtrt_pre_cxx11_abi(develop=True, use_dist_dir=True, cxx11_abi=False):
++def build_libtorchtrt_pre_cxx11_abi(develop=True, use_dist_dir=False, cxx11_abi=True):
+     cmd = [BAZEL_EXE, "build"]
+     cmd.append("//:libtorchtrt")
+     if develop:
+@@ -202,8 +202,8 @@ class DevelopCommand(develop):
+             gen_version_file()
+             develop.run(self)
+         else:
+-            global CXX11_ABI
+-            build_libtorchtrt_pre_cxx11_abi(develop=True, cxx11_abi=CXX11_ABI)
++            # global CXX11_ABI
++            # build_libtorchtrt_pre_cxx11_abi(develop=True, cxx11_abi=CXX11_ABI)
+             gen_version_file()
+             copy_libtorchtrt()
+             develop.run(self)
+@@ -223,8 +223,8 @@ class InstallCommand(install):
+             gen_version_file()
+             install.run(self)
+         else:
+-            global CXX11_ABI
+-            build_libtorchtrt_pre_cxx11_abi(develop=False, cxx11_abi=CXX11_ABI)
++            # global CXX11_ABI
++            # build_libtorchtrt_pre_cxx11_abi(develop=False, cxx11_abi=CXX11_ABI)
+             gen_version_file()
+             copy_libtorchtrt()
+             install.run(self)
+@@ -240,8 +240,8 @@ class BdistCommand(bdist_wheel):
+         bdist_wheel.finalize_options(self)
+ 
+     def run(self):
+-        global CXX11_ABI
+-        build_libtorchtrt_pre_cxx11_abi(develop=False, cxx11_abi=CXX11_ABI)
++        # global CXX11_ABI
++        # build_libtorchtrt_pre_cxx11_abi(develop=False, cxx11_abi=CXX11_ABI)
+         gen_version_file()
+         copy_libtorchtrt()
+         bdist_wheel.run(self)
+
+```
+
 [USING TORCH-TENSORRT DIRECTLY FROM PYTORCH](https://pytorch.org/TensorRT/tutorials/use_from_pytorch.html)
 
 ### GPU
