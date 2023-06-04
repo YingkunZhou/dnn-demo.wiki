@@ -41,7 +41,8 @@ git checkout v1.4.0
 patch -p1 < ../TensorRT.patch
 bazel build //:libtorchtrt --compilation_mode opt --platforms //toolchains:jetpack_5.0
 cd py
-python setup.py bdist_wheel --release 
+python setup.py bdist_wheel --release
+pip install dist/torch_tensorrt-1.4.0-cp38-cp38-linux_aarch64.whl
 ```
 
 ```diff
