@@ -334,3 +334,5 @@ class: 872          prob: 2.349609375
 ```
 
 huge gap between GPU and DLA, wonder why when using DLA, GPU load is pretty low, under 10% (the freq is also very low). BTW, CPU load is also very low (<20% a single core)
+
+为什么{float, half}会比{half}要慢！
