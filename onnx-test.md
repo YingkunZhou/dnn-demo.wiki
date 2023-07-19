@@ -12,7 +12,7 @@ cd onnxruntime
 # CMake 3.26 or higher is required.  You are running version 3.16.3
 # ln -s $HOME/miniforge3/bin/cmake $HOME/.local/bin 也不行，会引入py3.8的错误环境
 # 重新编译一个最新的cmake！
-./build.sh --config Release --build_shared_lib --parallel --skip_tests --use_cuda --cuda_home /usr/local/cuda --cudnn_home $HOME/miniforge3/lib --use_tensorrt --tensorrt_home /usr/lib/aarch64-linux-gnu
+./build.sh --config Release --build_shared_lib --parallel --skip_tests --use_cuda --cuda_home /usr/local/cuda --cudnn_home /usr/local/cuda --use_tensorrt --tensorrt_home /usr/local/cuda --build_wheel 2>&1 | tee build-cuda.log
 ```
 
 # hwo to build onnx test
