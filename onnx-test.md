@@ -4,7 +4,8 @@
 conda install cudnn
 # gcc versions later than 11 are not supported!
 conda deactivate
-# don't use python 3.8 env, will override the system env
+# don't use conda 3.8 env, will override the system env
+# 另外使用conda 3.8 env就很迷，主要体现为libre2.so的库的GLIGC版本不对，以及他会去找，而且还找不到libiconv.so这个库。。。
 pip install flatbuffers
 git clone --recursive --depth=1 https://github.com/Microsoft/onnxruntime.git
 cd onnxruntime
